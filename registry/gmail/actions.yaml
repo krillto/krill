@@ -1,0 +1,27 @@
+send_message:
+  description: "Send an email message"
+  method: POST
+  path: /users/me/messages/send
+  risk: medium
+  params:
+    to: { type: string, required: true }
+    subject: { type: string, required: true }
+    body: { type: string, required: true }
+
+create_draft:
+  description: "Create a Gmail draft"
+  method: POST
+  path: /users/me/drafts
+  risk: low
+  params:
+    to: { type: string, required: true }
+    subject: { type: string, required: true }
+    body: { type: string, required: true }
+
+archive_message:
+  description: "Archive a message by removing INBOX"
+  method: POST
+  path: /users/me/messages/{messageId}/modify
+  risk: low
+  params:
+    removeLabelIds: { type: array, items: string, default: ["INBOX"] }

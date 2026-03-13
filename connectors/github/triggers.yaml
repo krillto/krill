@@ -1,0 +1,49 @@
+push:
+  description: "Triggered when code is pushed to a repository"
+  event: push
+  returns:
+    - ref
+    - commits: [{ id, message, author, timestamp }]
+    - repository: { full_name }
+    - pusher: { name, email }
+
+issue_opened:
+  description: "Triggered when a new issue is created"
+  event: issues
+  filter: { action: opened }
+  returns:
+    - issue: { number, title, body, user }
+    - repository: { full_name }
+
+issue_closed:
+  description: "Triggered when an issue is closed"
+  event: issues
+  filter: { action: closed }
+  returns:
+    - issue: { number, title, state, closed_at }
+    - repository: { full_name }
+
+pull_request_opened:
+  description: "Triggered when a new PR is created"
+  event: pull_request
+  filter: { action: opened }
+  returns:
+    - pull_request: { number, title, body, head, base, user }
+    - repository: { full_name }
+
+pull_request_merged:
+  description: "Triggered when a PR is merged"
+  event: pull_request
+  filter: { action: closed, merged: true }
+  returns:
+    - pull_request: { number, title, merged_at, merged_by }
+    - repository: { full_name }
+
+star_created:
+  description: "Triggered when someone stars the repository"
+  event: star
+  filter: { action: created }
+  returns:
+    - sender: { login }
+    - repository: { full_name }
+    - starred_at

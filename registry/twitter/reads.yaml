@@ -1,0 +1,40 @@
+home_timeline:
+  description: "Read the home timeline"
+  method: GET
+  path: /users/{userId}/timelines/reverse_chronological
+  params:
+    max_results: { type: integer, default: 10, max: 100 }
+  returns:
+    - data: [{ id, text, created_at }]
+
+mentions:
+  description: "List recent mentions for a user"
+  method: GET
+  path: /users/{userId}/mentions
+  params:
+    max_results: { type: integer, default: 10, max: 100 }
+  returns:
+    - data: [{ id, text, author_id, created_at }]
+
+tweet:
+  description: "Fetch a single tweet"
+  method: GET
+  path: /tweets/{tweetId}
+  returns:
+    - data: { id, text, author_id, created_at }
+
+following:
+  description: "List followed accounts"
+  method: GET
+  path: /users/{userId}/following
+  params:
+    max_results: { type: integer, default: 20, max: 1000 }
+  returns:
+    - data: [{ id, name, username }]
+
+me:
+  description: "Fetch authenticated user profile"
+  method: GET
+  path: /users/me
+  returns:
+    - data: { id, name, username }

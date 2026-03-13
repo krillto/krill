@@ -1,0 +1,18 @@
+name: gmail
+display_name: Gmail
+description: Gmail inbox reads, drafts, labels, and webhook-ready mailbox events
+version: "0.1.0"
+base_url: https://gmail.googleapis.com/gmail/v1
+auth:
+  type: oauth2
+  authorization_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  scopes:
+    - https://www.googleapis.com/auth/gmail.readonly
+    - https://www.googleapis.com/auth/gmail.modify
+    - https://www.googleapis.com/auth/gmail.send
+rate_limit:
+  requests_per_second: 15
+  strategy: token_bucket
+headers:
+  Accept: application/json

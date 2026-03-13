@@ -1,0 +1,35 @@
+[
+  {
+    "name": "github",
+    "displayName": "GitHub",
+    "category": "Dev Tools",
+    "description": "GitHub repositories, issues, PRs, notifications, and webhooks.",
+    "version": "0.1.0",
+    "status": "stable",
+    "reads": 12,
+    "actions": 8,
+    "triggers": 6
+  },
+  {
+    "name": "gmail",
+    "displayName": "Gmail",
+    "category": "Email",
+    "description": "Gmail messages, drafts, labels, and mailbox automation.",
+    "version": "0.1.0",
+    "status": "stable",
+    "reads": 4,
+    "actions": 3,
+    "triggers": 2
+  },
+  {
+    "name": "twitter",
+    "displayName": "Twitter",
+    "category": "Social",
+    "description": "Twitter timelines, mentions, tweets, and account activity.",
+    "version": "0.1.0",
+    "status": "beta",
+    "reads": 5,
+    "actions": 3,
+    "triggers": 1
+  }
+]

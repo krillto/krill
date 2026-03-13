@@ -1,0 +1,12 @@
+name: twitter
+display_name: Twitter
+description: Twitter timeline, mentions, tweets, and account activity
+version: "0.1.0"
+base_url: https://api.twitter.com/2
+auth:
+  type: bearer
+rate_limit:
+  requests_per_second: 5
+  strategy: token_bucket
+headers:
+  Accept: application/json

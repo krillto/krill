@@ -1,0 +1,71 @@
+create_issue:
+  description: "Create a new issue in a repository"
+  method: POST
+  path: /repos/{owner}/{repo}/issues
+  risk: medium
+  params:
+    title: { type: string, required: true }
+    body: { type: string, optional: true }
+    labels: { type: array, items: string, optional: true }
+    assignees: { type: array, items: string, optional: true }
+
+close_issue:
+  description: "Close an existing issue"
+  method: PATCH
+  path: /repos/{owner}/{repo}/issues/{issue_number}
+  risk: medium
+  params:
+    state: { type: string, const: closed }
+    state_reason: { type: string, enum: [completed, not_planned], default: completed }
+
+create_comment:
+  description: "Add a comment to an issue or PR"
+  method: POST
+  path: /repos/{owner}/{repo}/issues/{issue_number}/comments
+  risk: low
+  params:
+    body: { type: string, required: true }
+
+merge_pull_request:
+  description: "Merge an open pull request"
+  method: PUT
+  path: /repos/{owner}/{repo}/pulls/{pull_number}/merge
+  risk: high
+  params:
+    commit_title: { type: string, optional: true }
+    merge_method: { type: string, enum: [merge, squash, rebase], default: merge }
+
+create_branch:
+  description: "Create a new branch from an existing commit SHA"
+  method: POST
+  path: /repos/{owner}/{repo}/git/refs
+  risk: medium
+  params:
+    ref: { type: string, required: true, description: "refs/heads/branch-name" }
+    sha: { type: string, required: true }
+
+dispatch_workflow:
+  description: "Dispatch a GitHub Actions workflow"
+  method: POST
+  path: /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches
+  risk: medium
+  params:
+    ref: { type: string, required: true }
+    inputs: { type: object, optional: true }
+
+create_release:
+  description: "Create a repository release"
+  method: POST
+  path: /repos/{owner}/{repo}/releases
+  risk: medium
+  params:
+    tag_name: { type: string, required: true }
+    name: { type: string, optional: true }
+    body: { type: string, optional: true }
+    draft: { type: boolean, default: false }
+
+delete_repo:
+  description: "Delete a repository (DANGEROUS)"
+  method: DELETE
+  path: /repos/{owner}/{repo}
+  risk: critical

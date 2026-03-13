@@ -1,0 +1,21 @@
+create_tweet:
+  description: "Publish a tweet"
+  method: POST
+  path: /tweets
+  risk: medium
+  params:
+    text: { type: string, required: true }
+
+delete_tweet:
+  description: "Delete one of your tweets"
+  method: DELETE
+  path: /tweets/{tweetId}
+  risk: medium
+
+follow_user:
+  description: "Follow another user"
+  method: POST
+  path: /users/{userId}/following
+  risk: low
+  params:
+    target_user_id: { type: string, required: true }

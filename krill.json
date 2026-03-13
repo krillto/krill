@@ -1,0 +1,14 @@
+{
+  "$schema": "https://krill.to/schema.json",
+  "connectors_dir": "./connectors",
+  "framework": "openclaw",
+  "typescript": true,
+  "auto_generate_skill": true,
+  "installed": [
+    {
+      "name": "github",
+      "version": "0.1.0",
+      "installed_at": "2026-03-13T13:47:00.123Z"
+    }
+  ]
+}

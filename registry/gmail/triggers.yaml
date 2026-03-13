@@ -1,0 +1,16 @@
+message_received:
+  description: "Triggered when a new message hits the mailbox"
+  event: gmail.message.received
+  returns:
+    - id
+    - threadId
+    - labelIds
+    - snippet
+
+label_applied:
+  description: "Triggered when a label is applied to a message"
+  event: gmail.message.labeled
+  returns:
+    - id
+    - labelIds
+    - historyId

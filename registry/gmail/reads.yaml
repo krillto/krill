@@ -1,0 +1,39 @@
+inbox_messages:
+  description: "List inbox messages"
+  method: GET
+  path: /users/me/messages
+  params:
+    q: { type: string, default: "in:inbox" }
+    maxResults: { type: integer, default: 20, max: 100 }
+  returns:
+    - messages: [{ id, threadId }]
+    - resultSizeEstimate
+
+message_detail:
+  description: "Fetch a Gmail message"
+  method: GET
+  path: /users/me/messages/{messageId}
+  params:
+    format: { type: string, enum: [metadata, full], default: metadata }
+  returns:
+    - id
+    - threadId
+    - labelIds
+    - snippet
+    - payload
+
+labels:
+  description: "List mailbox labels"
+  method: GET
+  path: /users/me/labels
+  returns:
+    - labels: [{ id, name, type, messagesTotal, messagesUnread }]
+
+drafts:
+  description: "List existing drafts"
+  method: GET
+  path: /users/me/drafts
+  params:
+    maxResults: { type: integer, default: 20, max: 100 }
+  returns:
+    - drafts: [{ id, message }]

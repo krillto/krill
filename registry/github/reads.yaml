@@ -1,0 +1,167 @@
+notifications:
+  description: "List your notifications"
+  method: GET
+  path: /notifications
+  params:
+    all: { type: boolean, default: false, description: "Show all or only unread" }
+    since: { type: datetime, optional: true }
+    per_page: { type: integer, default: 30, max: 100 }
+  returns:
+    - id
+    - reason
+    - subject: { title, url, type }
+    - repository: { full_name, url }
+    - updated_at
+    - unread
+
+starred_repos:
+  description: "List your starred repositories"
+  method: GET
+  path: /user/starred
+  params:
+    sort: { type: string, enum: [created, updated], default: created }
+    per_page: { type: integer, default: 30 }
+  returns:
+    - id
+    - full_name
+    - description
+    - stargazers_count
+    - language
+    - html_url
+
+repo_issues:
+  description: "List issues for a repository"
+  method: GET
+  path: /repos/{owner}/{repo}/issues
+  params:
+    state: { type: string, enum: [open, closed, all], default: open }
+    labels: { type: string, optional: true, description: "Comma-separated label names" }
+    sort: { type: string, enum: [created, updated, comments], default: created }
+    per_page: { type: integer, default: 30 }
+  returns:
+    - number
+    - title
+    - state
+    - body
+    - user: { login }
+    - labels: [{ name, color }]
+    - created_at
+    - updated_at
+
+pull_requests:
+  description: "List pull requests for a repository"
+  method: GET
+  path: /repos/{owner}/{repo}/pulls
+  params:
+    state: { type: string, enum: [open, closed, all], default: open }
+    sort: { type: string, enum: [created, updated, popularity], default: created }
+    per_page: { type: integer, default: 30 }
+  returns:
+    - number
+    - title
+    - state
+    - draft
+    - user: { login }
+    - created_at
+    - updated_at
+
+repo_contents:
+  description: "Read file contents from a repository"
+  method: GET
+  path: /repos/{owner}/{repo}/contents/{path}
+  params:
+    ref: { type: string, optional: true, description: "Branch, tag, or commit SHA" }
+  returns:
+    - name
+    - path
+    - sha
+    - type
+    - content
+    - encoding
+
+repository:
+  description: "Fetch repository metadata"
+  method: GET
+  path: /repos/{owner}/{repo}
+  returns:
+    - id
+    - full_name
+    - description
+    - private
+    - default_branch
+    - language
+    - stargazers_count
+    - html_url
+
+issue_comments:
+  description: "List comments on an issue or PR"
+  method: GET
+  path: /repos/{owner}/{repo}/issues/{issue_number}/comments
+  params:
+    per_page: { type: integer, default: 30 }
+  returns:
+    - id
+    - body
+    - user: { login }
+    - created_at
+
+branch_list:
+  description: "List branches for a repository"
+  method: GET
+  path: /repos/{owner}/{repo}/branches
+  params:
+    per_page: { type: integer, default: 30 }
+  returns:
+    - name
+    - commit: { sha }
+    - protected
+
+commit_history:
+  description: "List commits for a repository"
+  method: GET
+  path: /repos/{owner}/{repo}/commits
+  params:
+    sha: { type: string, optional: true, description: "Branch or commit SHA" }
+    per_page: { type: integer, default: 30 }
+  returns:
+    - sha
+    - commit: { message, author }
+    - author: { login }
+    - html_url
+
+workflow_runs:
+  description: "List workflow runs for a repository"
+  method: GET
+  path: /repos/{owner}/{repo}/actions/runs
+  params:
+    branch: { type: string, optional: true }
+    per_page: { type: integer, default: 30 }
+  returns:
+    - total_count
+    - workflow_runs: [{ id, status, conclusion, html_url, created_at }]
+
+releases:
+  description: "List releases for a repository"
+  method: GET
+  path: /repos/{owner}/{repo}/releases
+  params:
+    per_page: { type: integer, default: 20 }
+  returns:
+    - id
+    - tag_name
+    - name
+    - draft
+    - prerelease
+    - html_url
+
+search_repositories:
+  description: "Search public repositories"
+  method: GET
+  path: /search/repositories
+  params:
+    q: { type: string, required: true, description: "Search query" }
+    sort: { type: string, enum: [stars, forks, updated], optional: true }
+    per_page: { type: integer, default: 10 }
+  returns:
+    - total_count
+    - items: [{ full_name, description, stargazers_count, language, html_url }]

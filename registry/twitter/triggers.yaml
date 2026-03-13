@@ -1,0 +1,8 @@
+mention_created:
+  description: "Triggered when the account is mentioned"
+  event: twitter.mention.created
+  returns:
+    - id
+    - text
+    - author_id
+    - created_at
